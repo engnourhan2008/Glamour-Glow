@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 33% 97%;
+    --foreground: 20 10% 15%;
+
+    --card: 30 25% 96%;
+    --card-foreground: 20 10% 15%;
+
+    --popover: 30 33% 97%;
+    --popover-foreground: 20 10% 15%;
+
+    --primary: 350 45% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 30 30% 90%;
+    --secondary-foreground: 20 10% 25%;
+
+    --muted: 30 20% 93%;
+    --muted-foreground: 20 8% 50%;
+
+    --accent: 25 60% 88%;
+    --accent-foreground: 20 10% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 20% 88%;
+    --input: 30 20% 88%;
+    --ring: 350 45% 55%;
+
+    --radius: 0.5rem;
+
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Lato', sans-serif;
+
+    --hero-gradient: linear-gradient(135deg, hsl(30 33% 97%) 0%, hsl(350 30% 94%) 100%);
+    --card-shadow: 0 2px 16px hsl(20 10% 15% / 0.06);
+    --card-hover-shadow: 0 8px 30px hsl(20 10% 15% / 0.12);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-primary-foreground px-8 py-3 rounded-full font-medium tracking-wide
+           transition-all duration-300 hover:opacity-90 hover:shadow-lg;
+  }
+
+  .btn-outline {
+    @apply border-2 border-primary text-primary px-8 py-3 rounded-full font-medium tracking-wide
+           transition-all duration-300 hover:bg-primary hover:text-primary-foreground;
+  }
+
+  .section-title {
+    font-family: var(--font-heading);
+    @apply text-3xl md:text-4xl font-semibold text-foreground text-center;
+  }
+
+  .product-card {
+    @apply bg-card rounded-xl overflow-hidden transition-all duration-300;
+    box-shadow: var(--card-shadow);
+  }
+  .product-card:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-4px);
+  }
+
+  .category-card {
+    @apply flex flex-col items-center gap-3 p-6 rounded-2xl bg-card cursor-pointer transition-all duration-300;
+    box-shadow: var(--card-shadow);
+  }
+  .category-card:hover {
+    box-shadow: var(--card-hover-shadow);
+    transform: translateY(-2px);
+  }
+}
